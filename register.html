@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - MyShoes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h2>TẠO TÀI KHOẢN MỚI</h2>
+        <form class="auth-form" onsubmit="registerUser(event)">
+            <input type="text" id="regName" placeholder="Họ và tên của bạn" required>
+            <input type="tel" id="regPhone" placeholder="Nhập Số Điện Thoại" required pattern="[0-9]{10}" title="Số điện thoại phải bao gồm đúng 10 chữ số.">
+            <input type="email" id="regEmail" placeholder="Nhập Email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Email phải chứa ký tự @ và đúng định dạng.">
+            
+            <div style="position: relative; display: flex; align-items: center;">
+                <input type="password" id="regPass" placeholder="Tạo mật khẩu" required minlength="6" style="width: 100%; padding: 12px; margin-bottom: 15px; box-sizing: border-box;">
+                <span onclick="let p = this.previousElementSibling; p.type = p.type === 'password' ? 'text' : 'password'; this.textContent = p.type === 'password' ? '👁️' : '🙈';" 
+                      style="cursor:pointer; position: absolute; right: 10px; margin-bottom: 15px; user-select: none;">👁️</span>
+            </div>
+
+            <div style="position: relative; display: flex; align-items: center;">
+                <input type="password" id="regConfirmPass" placeholder="Xác nhận lại mật khẩu" required minlength="6" 
+                       oninput="this.setCustomValidity(this.value !== document.getElementById('regPass').value ? 'Mật khẩu không khớp!' : '')"
+                       style="width: 100%; padding: 12px; margin-bottom: 15px; box-sizing: border-box;">
+                <span onclick="let p = this.previousElementSibling; p.type = p.type === 'password' ? 'text' : 'password'; this.textContent = p.type === 'password' ? '👁️' : '🙈';" 
+                      style="cursor:pointer; position: absolute; right: 10px; margin-bottom: 15px; user-select: none;">👁️</span>
+            </div>
+            
+            <select id="regRole" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background-color: #fff; color: #333; box-sizing: border-box;">
+                <option value="user">Đăng ký với tư cách: Khách hàng (User)</option>
+                <option value="admin">Đăng ký với tư cách: Quản trị viên (Admin)</option>
+            </select>
+            <button type="submit">ĐĂNG KÝ</button>
+        </form>
+        <div class="auth-links">
+            Đã có tài khoản? <a href="login.html">Đăng nhập</a><br><br>
+            <a href="index.html" style="color: #666;">← Quay lại Trang chủ</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
